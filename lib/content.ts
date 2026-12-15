@@ -94,7 +94,7 @@ export const AWARDS = [
   {
     place: "3º",
     title: "FIAP NEXT 2026",
-    text: "Com o ONGSave. Todo o desenvolvimento foi meu.",
+    text: "Com o ONGSave. Desenvolvimento ponta a ponta.",
   },
   {
     place: "3º",
