@@ -153,7 +153,7 @@ export function Projects() {
     >
       <div className="sticky top-0 flex h-svh flex-col overflow-hidden pb-6 pt-[clamp(1.25rem,4svh,2.5rem)]">
         <h2 id="projetos-titulo" className="display px-5 text-center text-[clamp(1.9rem,min(5vw,8svh),4.5rem)] text-cobalt">
-          Coisas que construí
+          Projetos que construí
         </h2>
 
         <div
