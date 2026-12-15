@@ -1,4 +1,4 @@
-"""Makes the site icons from the signature: white, on the cobalt of the site.
+"""Makes the site icons from the signature: white on black.
 
 Usage: python scripts/icones.py
 """
@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
-COBALT = (47, 91, 255)
+BLACK = (0, 0, 0)
 BIG = 1536  # everything is drawn at this size, then reduced
 
 source = np.array(Image.open(ROOT / "assets/assinatura-original.png").convert("RGBA")).astype(float)
@@ -35,7 +35,7 @@ def icon(size, bolder, fill, radius):
     w = round(mark.shape[1] * h / mark.shape[0])
     mask = Image.fromarray(mark).resize((w, h), Image.LANCZOS)
     tile = Image.new("RGBA", (BIG, BIG), (0, 0, 0, 0))
-    ImageDraw.Draw(tile).rounded_rectangle((0, 0, BIG - 1, BIG - 1), BIG * radius, fill=COBALT)
+    ImageDraw.Draw(tile).rounded_rectangle((0, 0, BIG - 1, BIG - 1), BIG * radius, fill=BLACK)
     tile.paste((255, 255, 255, 255), ((BIG - w) // 2, (BIG - h) // 2), mask)
     return tile.resize((size, size), Image.LANCZOS)
 
