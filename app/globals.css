@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+/* Side-by-side layout needs a landscape screen; everything else is stacked. */
+@custom-variant wide (@media (min-width: 1000px) and (min-aspect-ratio: 4/3));
+@custom-variant max-wide (@media not ((min-width: 1000px) and (min-aspect-ratio: 4/3)));
+
+:root {
+  /* height of the character in the side-by-side layout */
+  --figure: min(81svh, 44vw);
+}
+
+@theme inline {
+  --color-cobalt: #2f5bff;
+  --color-ink: #0c1230;
+  --color-mist: #e9eeff;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: white;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+.hero-fade {
+  background: linear-gradient(to top, #c2d0ff, #e9eeff 35%, white 75%);
+}
+
+/* continues the blue at the bottom of the side-by-side hero */
+.about-fade {
+  background: white;
+}
+
+@variant wide {
+  .about-fade {
+    background: linear-gradient(#c2d0ff, white 70svh);
+  }
+}
+
+.display {
+  font-weight: 900;
+  font-stretch: 125%;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+/* Project wheel: every card sits at the end of an arm that turns around a
+   point far below the screen. */
+.projects {
+  --card: min(78vw, 62svh);
+  --arm: 4.3;
+  --details: 100%;
+}
+
+@variant wide {
+  .projects {
+    /* the screen minus title, details and buttons, at 16:10 */
+    --card: min(50vw, 128svh - 360px);
+    --arm: 5;
+    --details: calc(var(--card) * 1.4);
+  }
+
+  /* short screens: smaller cards, spread wider so the text still fits between */
+  @media (max-height: 740px) {
+    .projects {
+      --arm: 6.5;
+      --details: calc(var(--card) * 1.9);
+    }
+  }
+}
+
+.wheel {
+  position: relative;
+  width: 100%;
+  height: calc(var(--card) * 0.625);
+  flex-shrink: 0;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.wheel-arm {
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--card) / 2);
+  width: var(--card);
+  transform-origin: 50% calc(var(--card) * var(--arm));
+}
+
+.details {
+  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  transition:
+    clip-path 250ms ease-in,
+    opacity 0s 250ms;
+}
+
+.details[data-active="true"] {
+  clip-path: inset(0 0 -10% 0);
+  opacity: 1;
+  transition: clip-path 550ms 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ribbon {
+  width: 3.5rem;
+  background: linear-gradient(
+    90deg,
+    var(--color-ink) 30%,
+    white 30% 70%,
+    var(--color-ink) 70%
+  );
+}
+
+.medal {
+  display: grid;
+  place-items: center;
+  width: clamp(10rem, 15vw, 15rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: clamp(4rem, 6.2vw, 6.2rem);
+  cursor: grab;
+}
+
+.contact-title {
+  font-size: min(13.4vw, 13.5svh);
+  line-height: 0.78;
+}
+
+/* Name behind the character. The outer span is the hover target and never
+   moves, so a risen letter cannot slip out from under the pointer. */
+.name {
+  font-size: min(16.2vw, 28svh);
+  font-weight: 900;
+  font-stretch: 125%;
+  line-height: 0.8;
+  letter-spacing: -0.035em;
+  padding-right: 0.05em;
+  color: var(--color-cobalt);
+  cursor: default;
+  user-select: none;
+}
+
+.letter {
+  display: inline-block;
+  padding-block: 0.12em;
+}
+
+.letter > span {
+  display: inline-block;
+  transition:
+    transform 450ms cubic-bezier(0.2, 1.5, 0.4, 1),
+    color 200ms;
+  /* see .wave */
+  --wave: wave 700ms calc(300ms + var(--i) * 70ms) ease-in-out;
+}
+
+.wave .letter > span {
+  animation: var(--wave);
+}
+
+.letter[data-lift="1"] > span {
+  transform: translateY(-0.09em);
+}
+
+.letter[data-lift="2"] > span {
+  transform: translateY(-0.24em);
+  color: var(--color-ink);
+}
+
+@keyframes wave {
+  50% {
+    transform: translateY(-0.16em);
+  }
+}
+
+.iris,
+.glint {
+  transition: transform 140ms ease-out;
+}
+
+.iris {
+  transform: translate(var(--look-x, 0), var(--look-y, 0));
+}
+
+.glint {
+  transform: translate(
+    calc(var(--look-x, 0px) * 0.6),
+    calc(var(--look-y, 0px) * 0.6)
+  );
+}
+
+/* soft light behind the meditating character: it breathes, to invite a click */
+.aura {
+  position: absolute;
+  inset: -12% -22% 12%;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.16) 55%, transparent);
+  pointer-events: none;
+  animation: breathe 4.5s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+/* the fighter shifts his weight while he waits, feet on the floor */
+.guard {
+  transform-origin: bottom;
+  animation: guard 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes guard {
+  from {
+    transform: skewX(-0.7deg) scaleY(1);
+  }
+  to {
+    transform: skewX(0.7deg) scaleY(0.985);
+  }
+}
+
+.sparkle {
+  position: absolute;
+  translate: -50% -50%;
+  pointer-events: none;
+  opacity: 0;
+  animation: twinkle 4.2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  45%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-20deg);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura,
+  .guard {
+    animation: none;
+  }
+  .sparkle {
+    animation: none;
+    opacity: 0.9;
+  }
+  .letter > span,
+  .wave .letter > span {
+    animation: none;
+    transition: none;
+  }
+}
