@@ -107,13 +107,13 @@ export const PATH = [
   {
     name: "ShiftLabs",
     role: "Product Engineer, IA e backend",
-    dates: "2026 até hoje",
+    dates: "2025 até hoje",
     text: "Construo produtos com IA da definição ao deploy. Cortex, Contto e Menux passam por aqui.",
   },
   {
     name: "Anúncios para Arquitetos",
     role: "Analista de Performance & Growth",
-    dates: "2025 a 2026",
+    dates: "2024 a 2025",
     text: "Cuidei da aquisição paga de várias contas e fui top performer da operação, contribuindo para mais de R$ 160 mil em faturamento em um único mês.",
   },
   {
