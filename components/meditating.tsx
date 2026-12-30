@@ -12,7 +12,7 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { PERSONAL } from "@/lib/content";
+import { useLanguage } from "@/components/language";
 
 // All positions are pixels of public/boneco-meditando.webp (1472 x 1748).
 // x0..x1 is the line of the closed lashes; `low` is how far that line hangs.
@@ -117,6 +117,7 @@ const HINT_SPOTS = [
 function Hint() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.7 });
+  const { t } = useLanguage();
   // counts up: odd while the bubble is visible, even while it rests
   const [step, setStep] = useState(0);
   const shown = step % 2 === 1;
@@ -140,7 +141,7 @@ function Hint() {
             transition={{ type: "spring", stiffness: 420, damping: 20 }}
             className={`absolute w-max rounded-full bg-white px-4 py-2.5 text-[15px] font-bold leading-none text-ink ${HINT_SPOTS[((step - 1) / 2) % HINT_SPOTS.length]}`}
           >
-            Clica em mim
+            {t.contact.hint}
           </motion.p>
         )}
       </AnimatePresence>
@@ -165,6 +166,7 @@ const LINKS = {
 
 /** Three facts on each side of the fighter, tied to him by thin lines that draw themselves. */
 function Facts({ side }: { side: "left" | "right" }) {
+  const { t } = useLanguage();
   const isLeft = side === "left";
   const delay = (i: number) => 0.75 + (i * 2 + (isLeft ? 0 : 1)) * 0.14;
   const line = (i: number, gap: number) => {
@@ -206,7 +208,7 @@ function Facts({ side }: { side: "left" | "right" }) {
         ))}
       </svg>
       <ul>
-        {PERSONAL[side].map(({ title, text }, i) => (
+        {t.personal[side].map(({ title, text }, i) => (
           <li
             key={title}
             style={{ top: `${(LINKS[side][i].y / 986) * 100}%` }}
@@ -239,6 +241,7 @@ const BELOW = "112%"; // out of sight: the footer clips whatever goes under its 
 export function Meditating({ className = "" }: { className?: string }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
+  const { t } = useLanguage();
   const [clicked, setClicked] = useState(false);
   const [personal, setPersonal] = useState(false);
   const swapTimer = useRef(0);
@@ -349,7 +352,7 @@ export function Meditating({ className = "" }: { className?: string }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/boneco-meditando.webp"
-          alt="Ilustração 3D de Enrique meditando de pernas cruzadas e olhos fechados"
+          alt={t.contact.meditating}
           width={1472}
           height={1748}
           loading="lazy"
@@ -366,7 +369,7 @@ export function Meditating({ className = "" }: { className?: string }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/boneco-jiujitsu.webp"
-          alt="Ilustração 3D de Enrique de kimono branco e faixa azul, em posição de luta de jiu-jitsu"
+          alt={t.contact.fighting}
           width={992}
           height={1972}
           fetchPriority="low"
@@ -394,7 +397,7 @@ export function Meditating({ className = "" }: { className?: string }) {
       <button
         type="button"
         onClick={swap}
-        aria-label={personal ? "Voltar ao Enrique meditando" : "Mostrar a versão pessoal do Enrique"}
+        aria-label={personal ? t.contact.hidePersonal : t.contact.showPersonal}
         className="absolute inset-0 z-20 cursor-pointer rounded-3xl outline-offset-4 focus-visible:outline-3 focus-visible:outline-white"
       />
     </div>

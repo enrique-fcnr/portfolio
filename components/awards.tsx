@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { AWARDS } from "@/lib/content";
+import { useLanguage } from "@/components/language";
 
 const ROPES = ["wide:h-[24svh]", "wide:h-[36svh]", "wide:h-[16svh]"];
 const FACES = ["bg-ink text-white", "bg-white text-cobalt", "bg-mist text-ink"];
@@ -11,6 +11,7 @@ const STEPS = 5;
 
 /** The character walks in from the left as the page scrolls, and stops beside the medals. */
 function Winner() {
+  const { t } = useLanguage();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -31,10 +32,9 @@ function Winner() {
       ref={ref}
       className="pointer-events-none mx-auto mt-16 aspect-[1/2] h-[min(62svh,150vw)] wide:absolute wide:bottom-0 wide:left-[4vw] wide:mt-0 wide:h-[min(80svh,50vw)]"
     >
-      { }
       <motion.img
         src="/boneco-trofeu.webp"
-        alt="Ilustração 3D de Enrique andando, orgulhoso, com um troféu dourado no ombro"
+        alt={t.awards.picture}
         width={984}
         height={1968}
         loading="lazy"
@@ -47,9 +47,10 @@ function Winner() {
 
 /** Medals hang from ribbons: scrolling shakes them and the pointer pushes them. */
 export function Awards() {
+  const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const medals = useRef<(HTMLDivElement | null)[]>([]);
-  const swing = useRef(AWARDS.map(() => ({ angle: 0, speed: 0 })));
+  const swing = useRef(ROPES.map(() => ({ angle: 0, speed: 0 })));
   const wake = useRef<() => void>(() => {});
 
   const { scrollYProgress } = useScroll({
@@ -117,14 +118,14 @@ export function Awards() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="premiacoes" aria-labelledby="premiacoes-titulo" className="bg-white">
+    <section ref={sectionRef} id="awards" aria-labelledby="awards-title" className="bg-white">
       <motion.div style={{ clipPath }} className="relative overflow-hidden bg-cobalt text-white wide:min-h-svh wide:pb-20 wide:pl-[29vw]">
-        <h2 id="premiacoes-titulo" className="display px-5 pt-20 text-center text-[clamp(2.2rem,8.6vw,9rem)] wide:text-[min(8.2vw,9rem)]">
-          Premiações
+        <h2 id="awards-title" className="display px-5 pt-20 text-center text-[clamp(2.2rem,8.6vw,9rem)] wide:text-[min(8.2vw,9rem)]">
+          {t.awards.title}
         </h2>
         <ul className="mx-auto mt-3 grid max-w-[1280px] gap-x-8 gap-y-14 px-5 wide:grid-cols-3 wide:gap-x-5 wide:pl-0 wide:pr-8">
-          {AWARDS.map((award, i) => (
-            <li key={award.title}>
+          {t.awards.list.map((award, i) => (
+            <li key={i}>
               <div
                 ref={(node) => {
                   medals.current[i] = node;
@@ -137,7 +138,7 @@ export function Awards() {
                 }}
               >
                 <div className={`ribbon mx-auto h-24 ${ROPES[i]}`} />
-                <div className={`medal display -mt-3 ${FACES[i]}`}>{award.place}</div>
+                <div className={`medal display -mt-3 ${FACES[i]}`}><span className={award.place.length > 2 ? "text-[0.78em]" : undefined}>{award.place}</span></div>
               </div>
               <h3 className="display mt-7 text-center text-[clamp(1.35rem,1.9vw,1.75rem)]">{award.title}</h3>
               <p className="mx-auto mt-3 max-w-[32ch] text-center leading-normal text-balance">{award.text}</p>

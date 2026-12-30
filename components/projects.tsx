@@ -12,7 +12,8 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { PROJECTS, type Project } from "@/lib/content";
+import { useLanguage } from "@/components/language";
+import { PROJECTS } from "@/lib/content";
 
 const LAST = PROJECTS.length - 1;
 const STEP = 13; // degrees between two cards on the wheel
@@ -32,12 +33,13 @@ function Card({
   active,
   onSelect,
 }: {
-  project: Project;
+  project: (typeof PROJECTS)[number];
   index: number;
   position: MotionValue<number>;
   active: boolean;
   onSelect: () => void;
 }) {
+  const { t } = useLanguage();
   const rotate = useTransform(position, (p) => (index - p) * STEP);
   const scale = useTransform(position, (p) =>
     Math.max(0.78, 1 - Math.abs(index - p) * 0.16),
@@ -55,7 +57,7 @@ function Card({
         draggable={false}
         tabIndex={active ? 0 : -1}
         aria-hidden={!active}
-        aria-label={`Abrir ${project.name} em nova aba`}
+        aria-label={t.projects.openNamed(project.name)}
         onClick={(event) => {
           if (active) return;
           event.preventDefault();
@@ -81,7 +83,7 @@ function Card({
               : "hidden"
           }`}
         >
-          Abrir projeto
+          {t.projects.open}
         </span>
       </motion.a>
     </motion.div>
@@ -89,6 +91,7 @@ function Card({
 }
 
 export function Projects() {
+  const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   const reduced = useReducedMotion();
@@ -146,14 +149,14 @@ export function Projects() {
   return (
     <section
       ref={sectionRef}
-      id="projetos"
-      aria-labelledby="projetos-titulo"
+      id="projects"
+      aria-labelledby="projects-title"
       className="projects relative bg-white"
       style={{ height: `${PROJECTS.length * 85}svh` }}
     >
       <div className="sticky top-0 flex h-svh flex-col overflow-hidden pb-6 pt-[clamp(1.25rem,4svh,2.5rem)]">
-        <h2 id="projetos-titulo" className="display px-5 text-center text-[clamp(1.9rem,min(5vw,8svh),4.5rem)] text-cobalt">
-          Projetos que construí
+        <h2 id="projects-title" className="display px-5 text-center text-[clamp(1.9rem,min(5vw,8svh),4.5rem)] text-cobalt">
+          {t.projects.title}
         </h2>
 
         <div
@@ -191,24 +194,24 @@ export function Projects() {
             >
               <div>
                 <h3 className="display text-[clamp(1.6rem,2.7vw,2.6rem)]">{project.name}</h3>
-                <p className="mt-2 text-[15px] font-semibold text-cobalt">{project.role}</p>
+                <p className="mt-2 text-[15px] font-semibold text-cobalt">{t.projects.list[project.id].role}</p>
               </div>
               <div>
-                <p className="text-[clamp(1rem,1.25vw,1.15rem)] leading-normal text-pretty">{project.text}</p>
+                <p className="text-[clamp(1rem,1.25vw,1.15rem)] leading-normal text-pretty">{t.projects.list[project.id].text}</p>
                 <p className="mt-2 text-[15px] leading-normal text-ink/70 max-wide:hidden">{project.stack}</p>
               </div>
               <p className="max-wide:flex max-wide:items-baseline max-wide:gap-3">
                 <strong className="display block shrink-0 whitespace-nowrap text-[clamp(1.4rem,2.3vw,2.2rem)] text-cobalt">
-                  {project.fact.value}
+                  {t.projects.list[project.id].value}
                 </strong>
-                <span className="block text-[15px] leading-snug text-balance wide:mt-2">{project.fact.label}</span>
+                <span className="block text-[15px] leading-snug text-balance wide:mt-2">{t.projects.list[project.id].label}</span>
               </p>
             </article>
           ))}
         </div>
 
         <div className="relative z-30 flex items-center justify-center gap-4 px-5">
-          <button type="button" className={arrow} aria-label="Projeto anterior" disabled={active === 0} onClick={() => goTo(active - 1)}>
+          <button type="button" className={arrow} aria-label={t.projects.previous} disabled={active === 0} onClick={() => goTo(active - 1)}>
             <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
           </button>
           <div className="flex max-wide:hidden">
@@ -224,8 +227,8 @@ export function Projects() {
               </button>
             ))}
           </div>
-          <p className="min-w-14 text-center font-semibold tabular-nums wide:hidden">{active + 1} de {PROJECTS.length}</p>
-          <button type="button" className={arrow} aria-label="Próximo projeto" disabled={active === LAST} onClick={() => goTo(active + 1)}>
+          <p className="min-w-14 text-center font-semibold tabular-nums wide:hidden">{t.projects.count(active + 1, PROJECTS.length)}</p>
+          <button type="button" className={arrow} aria-label={t.projects.next} disabled={active === LAST} onClick={() => goTo(active + 1)}>
             <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
           </button>
         </div>

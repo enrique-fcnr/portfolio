@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { TOOLS } from "@/lib/content";
+import { useLanguage } from "@/components/language";
+import { toolsOf } from "@/lib/content";
 
 const COLORS = ["bg-cobalt text-white", "bg-ink text-white", "bg-white text-ink"];
 
@@ -10,6 +11,7 @@ const COLORS = ["bg-cobalt text-white", "bg-ink text-white", "bg-white text-ink"
  * one becomes a physical block that falls and can be thrown around.
  */
 export function Tools() {
+  const { t } = useLanguage();
   const boxRef = useRef<HTMLUListElement>(null);
   const [falling, setFalling] = useState(false);
 
@@ -163,14 +165,14 @@ export function Tools() {
   }, []);
 
   return (
-    <section aria-labelledby="ferramentas-titulo" className="relative overflow-hidden bg-mist">
+    <section aria-labelledby="tools-title" className="relative overflow-hidden bg-mist">
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 px-5 pt-16 wide:px-10 wide:pt-20">
-        <h2 id="ferramentas-titulo" className="display text-[clamp(2.2rem,8.6vw,9rem)] text-cobalt">
-          Ferramentas
+        <h2 id="tools-title" className="display text-[clamp(2.2rem,8.6vw,9rem)] text-cobalt">
+          {t.tools.title}
         </h2>
         <p className="mt-4 max-w-[34ch] text-lg leading-normal">
-          O que uso para construir e o que estou estudando agora.
-          <span className="motion-reduce:hidden"> Pode bagunçar.</span>
+          {t.tools.text}
+          <span className="motion-reduce:hidden"> {t.tools.play}</span>
         </p>
       </div>
       <ul
@@ -179,7 +181,7 @@ export function Tools() {
           falling ? "select-none" : "flex flex-wrap content-end justify-center gap-2 px-5 wide:gap-3 pb-10"
         }`}
       >
-        {TOOLS.map((tool, i) => (
+        {toolsOf(t).map((tool, i) => (
           <li
             key={tool}
             className={`w-max whitespace-nowrap rounded-full px-[1.2em] py-[0.62em] text-[clamp(0.98rem,1.9vw,1.75rem)] font-bold leading-none ${COLORS[i % 3]} ${

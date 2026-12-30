@@ -2,11 +2,13 @@
 
 import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
+import { useLanguage } from "@/components/language";
 import { LiftText } from "@/components/lift-text";
 import { Meditating } from "@/components/meditating";
 import { EMAIL, GITHUB, LINKEDIN } from "@/lib/content";
 
 export function Contact() {
+  const { t } = useLanguage();
   const ref = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
   const { scrollYProgress } = useScroll({
@@ -34,18 +36,18 @@ export function Contact() {
   const button = "rounded-full px-6 py-3 font-semibold transition-colors";
 
   return (
-    <footer ref={ref} id="contato" className="bg-mist">
+    <footer ref={ref} id="contact" className="bg-mist">
       <motion.div style={{ clipPath }} className="relative flex min-h-svh flex-col items-center overflow-hidden bg-cobalt px-5 pt-[clamp(1.5rem,5svh,4rem)] text-center text-white">
         <h2 className="display contact-title">
-          <span className="sr-only">Vamos conversar</span>
-          <LiftText text="Vamos" />
+          <span className="sr-only">{t.contact.title.join(" ")}</span>
+          <LiftText text={t.contact.title[0]} />
           <br aria-hidden="true" />
-          <LiftText text="conversar" />
+          <LiftText text={t.contact.title[1]} />
         </h2>
         <div className="relative z-20 mt-7 flex flex-wrap justify-center gap-3">
-          <a href={`mailto:${EMAIL}`} className={`${button} bg-white text-ink hover:bg-ink hover:text-white`}>Mandar e-mail</a>
+          <a href={`mailto:${EMAIL}`} className={`${button} bg-white text-ink hover:bg-ink hover:text-white`}>{t.contact.email}</a>
           <button type="button" onClick={copy} className={`${button} bg-ink text-white hover:bg-white hover:text-ink`}>
-            <span aria-live="polite">{copied ? "E-mail copiado" : "Copiar e-mail"}</span>
+            <span aria-live="polite">{copied ? t.contact.copied : t.contact.copy}</span>
           </button>
           <a href={LINKEDIN} className={`${button} underline-offset-4 hover:underline`}>LinkedIn</a>
           <a href={GITHUB} className={`${button} underline-offset-4 hover:underline`}>GitHub</a>

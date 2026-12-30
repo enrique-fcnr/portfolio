@@ -2,9 +2,11 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { CV_EN, CV_PT, PATH } from "@/lib/content";
+import { useLanguage } from "@/components/language";
+import { CV } from "@/lib/content";
+import type { Texts } from "@/lib/texts/pt";
 
-function Row({ item }: { item: (typeof PATH)[number] }) {
+function Row({ item }: { item: Texts["path"]["list"][number] }) {
   const ref = useRef<HTMLLIElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -46,28 +48,24 @@ function Row({ item }: { item: (typeof PATH)[number] }) {
 }
 
 export function Path() {
+  const { lang, t } = useLanguage();
   return (
-    <section id="trajetoria" aria-labelledby="trajetoria-titulo" className="overflow-x-clip bg-white pb-24 pt-24 wide:pb-32 wide:pt-32">
-      <h2 id="trajetoria-titulo" className="mb-10 max-w-[18ch] px-5 text-[clamp(1.9rem,3.6vw,3.4rem)] font-bold leading-[1.05] tracking-[-0.03em] wide:px-10">
-        De dono de loja a engenheiro de produto
+    <section id="path" aria-labelledby="path-title" className="overflow-x-clip bg-white pb-24 pt-24 wide:pb-32 wide:pt-32">
+      <h2 id="path-title" className="mb-10 max-w-[18ch] px-5 text-[clamp(1.9rem,3.6vw,3.4rem)] font-bold leading-[1.05] tracking-[-0.03em] wide:px-10">
+        {t.path.title}
       </h2>
       <ol>
-        {PATH.map((item) => (
+        {t.path.list.map((item) => (
           <Row key={item.name} item={item} />
         ))}
       </ol>
       <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5 px-5 wide:mt-14 wide:px-10">
         <p className="text-[clamp(1.3rem,1.9vw,1.9rem)] font-bold leading-tight tracking-[-0.02em]">
-          Quer levar o resumo?
+          {t.path.cv}
         </p>
-        <div className="flex flex-wrap gap-2.5 font-semibold">
-          <a href={CV_PT} download className="rounded-full border-2 border-cobalt bg-cobalt px-5 py-2.5 text-white transition-colors hover:border-ink hover:bg-ink">
-            CV em português
-          </a>
-          <a href={CV_EN} download hrefLang="en" className="rounded-full border-2 border-ink px-5 py-2.5 transition-colors hover:bg-ink hover:text-white">
-            CV em inglês
-          </a>
-        </div>
+        <a href={CV[lang]} download className="rounded-full border-2 border-cobalt bg-cobalt px-5 py-2.5 font-semibold text-white transition-colors hover:border-ink hover:bg-ink">
+          {t.hero.cv}
+        </a>
       </div>
     </section>
   );

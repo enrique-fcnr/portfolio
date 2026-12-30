@@ -1,4 +1,7 @@
+"use client";
+
 import { Eyes } from "@/components/eyes";
+import { useLanguage } from "@/components/language";
 
 export function Character({
   className = "",
@@ -7,13 +10,14 @@ export function Character({
   className?: string;
   priority?: boolean;
 }) {
+  const { t } = useLanguage();
   return (
     // pointer-events-none lets the mouse reach the letters behind the picture
     <div className={`pointer-events-none aspect-[810/790] ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/boneco.webp"
-        alt="Ilustração 3D de Enrique, de barba e moletom escuro, trabalhando no notebook"
+        alt={t.hero.picture}
         width={1620}
         height={1580}
         fetchPriority={priority ? "high" : undefined}
