@@ -64,12 +64,16 @@ if (command === "import") {
   const absent = PUBLISHED.filter((name) => name !== "CLONE_FACTS" && !mine.get(name));
   if (absent.length) throw new Error(`Falta em ${FILE}: ${absent.join(", ")}`);
   for (const name of PUBLISHED.filter((item) => mine.get(item))) {
-    const { status } = spawnSync(`vercel env add ${name} production --sensitive --force`, {
+    const value = mine.get(name);
+    // the value goes through the input, so it never shows up in the list of running programs
+    const { status, stderr } = spawnSync(`npx -y vercel@latest env add ${name} --environment production --sensitive --force --confirm-name ${name} --yes`, {
       shell: true,
-      input: mine.get(name),
-      stdio: ["pipe", "ignore", "ignore"],
+      input: value,
+      encoding: "utf8",
+      stdio: ["pipe", "ignore", "pipe"],
     });
     console.log(`${status === 0 ? "enviada" : "FALHOU "}  ${name}`);
+    if (status !== 0) console.error((stderr ?? "").replaceAll(value, "…").trim().slice(-600));
     if (status !== 0) process.exitCode = 1;
   }
 } else {
