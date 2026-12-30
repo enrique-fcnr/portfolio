@@ -33,6 +33,21 @@ export const en: Texts = {
     next: "Next project",
     count: (now, all) => `${now} of ${all}`,
     list: {
+      studio: {
+        name: "Motion catalog",
+        url: "https://studio.enriquefernandes.com/?lang=en",
+        image: "/projetos/studio-en.webp",
+        role: "Personal project, with Claude Code",
+        text: "A design library AI agents can read: 69 effects with code and 169 original site models.",
+        skill: {
+          url: "https://studio.enriquefernandes.com/efeitos-site.skill",
+          download: "Download the skill",
+          text: "The full catalog in Claude Code.",
+          open: "Open catalog",
+          repository: "https://github.com/enrique-fcnr/studio-catalogo-de-movimento",
+          code: "See on GitHub",
+        },
+      },
       talk2urself: {
         role: "Personal project, built solo",
         text: "A voice AI that remembers what you tell it and, little by little, starts answering in your own voice.",

@@ -31,6 +31,21 @@ export const pt = {
     next: "Próximo projeto",
     count: (now: number, all: number) => `${now} de ${all}`,
     list: {
+      studio: {
+        name: "Catálogo de movimento",
+        url: "https://studio.enriquefernandes.com/?lang=pt",
+        image: "/projetos/studio-pt.webp",
+        role: "Projeto pessoal, com Claude Code",
+        text: "Uma biblioteca de design que agentes de IA conseguem ler: 69 efeitos com código e 169 modelos de site originais.",
+        skill: {
+          url: "https://studio.enriquefernandes.com/efeitos-site.skill",
+          download: "Baixar a skill",
+          text: "O catálogo todo no Claude Code.",
+          open: "Abrir o catálogo",
+          repository: "https://github.com/enrique-fcnr/studio-catalogo-de-movimento",
+          code: "Ver no GitHub",
+        },
+      },
       talk2urself: {
         role: "Projeto pessoal, feito sozinho",
         text: "Uma IA de voz que lembra do que você conta e, aos poucos, passa a responder com a sua própria voz.",

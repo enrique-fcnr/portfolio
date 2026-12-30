@@ -10,8 +10,15 @@ export const CV = {
   pt: "/cv/Enrique-Fernandes-Rolim-CV-PT.pdf",
 };
 
-// The texts of each project are in lib/texts, under the same id.
+// The texts of each project are in lib/texts, under the same id. What is written there also wins
+// over the name, address and picture below, for a project that has its own in each language.
 export const PROJECTS = [
+  {
+    id: "studio",
+    name: "Motion catalog",
+    url: "https://studio.enriquefernandes.com",
+    stack: "JavaScript, CSS, WebGL, WebGPU, Node.js, Playwright",
+  },
   {
     id: "talk2urself",
     name: "talk2urself",
@@ -49,6 +56,13 @@ export const PROJECTS = [
     stack: "React, Leaflet, n8n, OpenWeatherMap",
   },
 ] as const;
+
+export const projectsIn = (t: Texts) =>
+  PROJECTS.map((project) => ({
+    ...project,
+    image: `/projetos/${project.id}.webp`,
+    ...t.projects.list[project.id],
+  }));
 
 export const toolsOf = ({ tools }: Texts) => [
   "TypeScript", "JavaScript", "Python", "SQL", "Node.js", "Fastify", "FastAPI",

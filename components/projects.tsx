@@ -13,7 +13,7 @@ import {
   type MotionValue,
 } from "motion/react";
 import { useLanguage } from "@/components/language";
-import { PROJECTS } from "@/lib/content";
+import { PROJECTS, projectsIn } from "@/lib/content";
 
 const LAST = PROJECTS.length - 1;
 const STEP = 13; // degrees between two cards on the wheel
@@ -33,7 +33,7 @@ function Card({
   active,
   onSelect,
 }: {
-  project: (typeof PROJECTS)[number];
+  project: ReturnType<typeof projectsIn>[number];
   index: number;
   position: MotionValue<number>;
   active: boolean;
@@ -68,7 +68,7 @@ function Card({
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={`/projetos/${project.id}.webp`}
+          src={project.image}
           alt=""
           width={1600}
           height={1000}
@@ -92,6 +92,7 @@ function Card({
 
 export function Projects() {
   const { t } = useLanguage();
+  const projects = projectsIn(t);
   const sectionRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   const reduced = useReducedMotion();
@@ -146,6 +147,9 @@ export function Projects() {
   const arrow =
     "grid size-12 shrink-0 place-items-center rounded-full bg-ink text-white transition-colors hover:bg-cobalt disabled:opacity-25 disabled:hover:bg-ink";
 
+  const pill =
+    "inline-flex items-center gap-2 whitespace-nowrap rounded-full border-2 px-4 py-2 text-[15px] max-wide:px-3.5 font-semibold transition-colors";
+
   return (
     <section
       ref={sectionRef}
@@ -172,7 +176,7 @@ export function Projects() {
             event.stopPropagation();
           }}
         >
-          {PROJECTS.map((project, i) => (
+          {projects.map((project, i) => (
             <Card
               key={project.id}
               project={project}
@@ -185,7 +189,7 @@ export function Projects() {
         </div>
 
         <div className="relative z-30 grid grow px-5 pt-[clamp(1rem,3.5svh,2rem)] wide:px-10">
-          {PROJECTS.map((project, i) => (
+          {projects.map((project, i) => (
             <article
               key={project.id}
               inert={i !== active}
@@ -194,18 +198,38 @@ export function Projects() {
             >
               <div>
                 <h3 className="display text-[clamp(1.6rem,2.7vw,2.6rem)]">{project.name}</h3>
-                <p className="mt-2 text-[15px] font-semibold text-cobalt">{t.projects.list[project.id].role}</p>
+                <p className="mt-2 text-[15px] font-semibold text-cobalt">{project.role}</p>
               </div>
               <div>
-                <p className="text-[clamp(1rem,1.25vw,1.15rem)] leading-normal text-pretty">{t.projects.list[project.id].text}</p>
+                <p className="text-[clamp(1rem,1.25vw,1.15rem)] leading-normal text-pretty">{project.text}</p>
                 <p className="mt-2 text-[15px] leading-normal text-ink/70 max-wide:hidden">{project.stack}</p>
               </div>
-              <p className="max-wide:flex max-wide:items-baseline max-wide:gap-3">
-                <strong className="display block shrink-0 whitespace-nowrap text-[clamp(1.4rem,2.3vw,2.2rem)] text-cobalt">
-                  {t.projects.list[project.id].value}
-                </strong>
-                <span className="block text-[15px] leading-snug text-balance wide:mt-2">{t.projects.list[project.id].label}</span>
-              </p>
+              {"skill" in project ? (
+                <div>
+                  <div className="flex flex-wrap gap-2">
+                    <a href={project.skill.url} className={`${pill} border-cobalt bg-cobalt text-white hover:border-ink hover:bg-ink`}>
+                      <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.75" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg>
+                      {project.skill.download}
+                    </a>
+                    <a href={project.url} target="_blank" rel="noreferrer" className={`${pill} border-ink hover:bg-ink hover:text-white`}>
+                      {project.skill.open}
+                    </a>
+                  </div>
+                  <p className="mt-2.5 text-[15px] leading-snug">
+                    {project.skill.text}{" "}
+                    <a href={project.skill.repository} target="_blank" rel="noreferrer" className="whitespace-nowrap font-semibold text-cobalt underline underline-offset-4 hover:text-ink">
+                      {project.skill.code}
+                    </a>
+                  </p>
+                </div>
+              ) : (
+                <p className="max-wide:flex max-wide:items-baseline max-wide:gap-3">
+                  <strong className="display block shrink-0 whitespace-nowrap text-[clamp(1.4rem,2.3vw,2.2rem)] text-cobalt">
+                    {project.value}
+                  </strong>
+                  <span className="block text-[15px] leading-snug text-balance wide:mt-2">{project.label}</span>
+                </p>
+              )}
             </article>
           ))}
         </div>
@@ -215,13 +239,13 @@ export function Projects() {
             <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
           </button>
           <div className="flex max-wide:hidden">
-            {PROJECTS.map((project, i) => (
+            {projects.map((project, i) => (
               <button
                 key={project.id}
                 type="button"
                 aria-current={i === active}
                 onClick={() => goTo(i)}
-                className="rounded-full px-4 py-2.5 text-[15px] font-semibold transition-colors hover:text-cobalt aria-[current=true]:bg-mist aria-[current=true]:text-cobalt"
+                className="whitespace-nowrap rounded-full px-4 py-2.5 text-[15px] font-semibold transition-colors hover:text-cobalt aria-[current=true]:bg-mist aria-[current=true]:text-cobalt"
               >
                 {project.name}
               </button>

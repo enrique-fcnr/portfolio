@@ -1,5 +1,5 @@
 import "server-only";
-import { EMAIL, PROJECTS, toolsOf } from "@/lib/content";
+import { EMAIL, projectsIn, toolsOf } from "@/lib/content";
 import { pt } from "@/lib/texts/pt";
 
 // Everything here can be said to any visitor, and this repository is public: only add facts that
@@ -27,6 +27,13 @@ O QUE EU USO
 
 SHIFTLABS
 - Trabalho presencialmente em João Pessoa. Atuo em backend, APIs, bancos de dados, integrações, automações, arquitetura e decisões de produto. Também lidero a aquisição paga dos produtos.
+
+CATÁLOGO DE MOVIMENTO (em inglês, Motion catalog)
+- É meu projeto mais novo: uma biblioteca de design para pessoas e agentes de IA, em português e inglês. São 69 efeitos de site, cada um num arquivo que roda sozinho, e 169 modelos de marcas inventadas: 98 páginas, 61 componentes e 10 vídeos feitos em código.
+- Por que fiz: site feito com IA costuma sair com a mesma cara, porque o agente não tem de onde tirar repertório. O catálogo dá esse repertório em fichas curtas, que ele lê em segundos.
+- Vem com uma skill do Claude, grátis, com o catálogo inteiro dentro. O botão "Baixar a skill" fica na seção de projetos deste site. O código está no meu GitHub.
+- Dirigi, escolhi e revisei; a construção foi com o Claude Code. É HTML, CSS e JavaScript puros, com um gerador em Node e testes no Playwright.
+- As marcas, preços e depoimentos dos modelos são inventados, para estudo: não são clientes. Não tenho números de uso nem de downloads.
 
 TALK2URSELF
 - É uma IA de voz em tempo real com memória de longo prazo e um avatar 3D. A ideia: conversar comigo mesmo quando quero pensar, com alguém que conhece meu contexto e pode discordar de mim.
@@ -68,9 +75,9 @@ AINDA ESTUDANDO
 
 const site = [
   "PROJETOS NO SITE",
-  ...PROJECTS.map(({ id, name, stack }) => {
-    const { role, text, value, label } = pt.projects.list[id];
-    return `- ${name} (${role}): ${text} ${value} ${label}. Feito com ${stack}.`;
+  ...projectsIn(pt).map((p) => {
+    const extra = "skill" in p ? `Vem com uma skill para baixar: ${p.skill.text}` : `${p.value} ${p.label}.`;
+    return `- ${p.name} (${p.role}): ${p.text} ${extra} Feito com ${p.stack}.`;
   }),
   "PRÊMIOS",
   ...pt.awards.list.map((a) => `- ${a.place} lugar, ${a.title}. ${a.text}`),
